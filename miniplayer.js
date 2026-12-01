@@ -243,9 +243,15 @@
     dropPre();
     var ctrl = window.AbortController ? new AbortController() : null;
     var mine = pre = { i: i, src: t.src, url: '', ctrl: ctrl };
-    fetch(t.src, ctrl ? { signal: ctrl.signal, priority: 'low' } : { priority: 'low' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.blob();
+    function getBlob(u) {
+      return fetch(u, ctrl ? { signal: ctrl.signal, priority: 'low' } : { priority: 'low' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.blob();
+      });
+    }
+    getBlob(t.src).catch(function (e) {
+      if (!t.src2 || (e && e.name === 'AbortError')) throw e;
+      return getBlob(t.src2);                         // основний диск не віддав - беремо з резервного
     }).then(function (b) {
       if (pre !== mine) return;
       if (!b || !b.size) throw new Error('empty');
@@ -309,7 +315,8 @@
           return {
             title: x.title, album: a.title, albumId: a.id, drive: x.drive || '',
             cover: a.cover ? url(a.cover) : '',
-            src: x.audio || 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(x.drive) + '?alt=media&key=' + key
+            src: x.audio || 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(x.drive) + '?alt=media&key=' + key,
+            src2: x.drive2 ? 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(x.drive2) + '?alt=media&key=' + key : ''
           };
         });
         if (q.length) return cb(q);
@@ -416,6 +423,18 @@
           });
           audio.play().catch(function () {});
         }, 800 * retry.n);
+        return;
+      }
+      if (t.src2 && t.src !== t.src2) {
+        // основний диск не віддає файл (ліміт, видалено, збій) - пробуємо резервний
+        say('Основний диск не відповів' + (why ? ' (' + why + ')' : '') + ' — вмикаю резервний');
+        t.src = t.src2; retry.n = 0;
+        audio.src = t.src;
+        if (pos > 0) audio.addEventListener('loadedmetadata', function f() {
+          audio.removeEventListener('loadedmetadata', f);
+          try { audio.currentTime = pos; } catch (e) {}
+        });
+        audio.play().catch(function () {});
         return;
       }
       say('Звук не завантажився: ' + (why || 'невідома помилка') + ' — вмикаю запасний плеєр Google');

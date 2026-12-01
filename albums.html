@@ -304,7 +304,9 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-b
         cover: album.cover ? new URL(album.cover, location.href).href : '',
         src: x.audio || (DRIVE_KEY && x.drive
           ? 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(x.drive) + '?alt=media&key=' + DRIVE_KEY
-          : driveLink(x.drive))
+          : driveLink(x.drive)),
+        // резервний диск: плеєр переходить на нього, якщо основний файл не віддається
+        src2: (DRIVE_KEY && x.drive2) ? 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(x.drive2) + '?alt=media&key=' + DRIVE_KEY : ''
       };
     });
   }

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Sanr - админ-панель</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f1f">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root { --bg:#0b0f1f; --surface:#151b32; --surface2:#1b2240; --fg:#edf0f9; --muted:#9aa4c4; --line:#272f4f; --accent:#ffc83d; --ink:#0b0f1f; --ok:#5fe3a1; --bad:#ff6b81; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding-bottom: 90px; }
+header { position: sticky; top: 0; z-index: 10; background: rgba(11,15,31,.95); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+header h1 { margin: 0; font-size: 17px; margin-right: auto; }
+main { max-width: 1180px; margin: 0 auto; padding: 16px; }
+button, input, select, textarea { font: inherit; color: var(--fg); }
+button { cursor: pointer; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface2); }
+button:hover { border-color: #3a466f; }
+button.primary { background: var(--accent); color: var(--ink); border-color: var(--accent); font-weight: 600; }
+button.primary:disabled { opacity: .45; cursor: default; }
+button.danger { color: var(--bad); }
+button.small { padding: 4px 8px; font-size: 13px; }
+input[type=text], input[type=password], input[type=number], select, textarea { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: #0f1429; }
+input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid #8ba4ff; outline-offset: 1px; }
+label { display: block; font-size: 12px; color: var(--muted); margin: 0 0 3px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+.card h2 { margin: 0 0 10px; font-size: 15px; }
+.row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+#msg { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: 12px; max-width: 760px; margin: 0 auto; padding: 10px 14px; border-radius: 12px; background: #1c2447; border: 1px solid #3a466f; box-shadow: 0 10px 30px rgba(0,0,0,.5); display: none; white-space: pre-wrap; }
+#msg.show { display: block; }
+#msg.err { border-color: var(--bad); }
+#msg.ok { border-color: var(--ok); }
+.layout { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 880px) { .layout { grid-template-columns: 290px 1fr; align-items: start; } .side { position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow: auto; } }
+.alist { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 4px; }
+.alist li button { width: 100%; text-align: left; display: flex; gap: 6px; align-items: baseline; background: transparent; border-color: transparent; }
+.alist li button.on { background: var(--surface2); border-color: #3a466f; }
+.alist small { color: var(--muted); margin-left: auto; white-space: nowrap; }
+.tracks { display: grid; gap: 8px; }
+.tr { display: grid; gap: 8px; grid-template-columns: 34px 1.4fr 1.2fr 1.2fr; align-items: start; background: #10162c; border: 1px solid var(--line); border-radius: 11px; padding: 8px; }
+.tr .n { color: var(--muted); padding-top: 28px; text-align: center; }
+.tr .more { grid-column: 2 / -1; display: grid; gap: 8px; grid-template-columns: 1fr 1fr auto; align-items: end; }
+.tr .st { grid-column: 2 / -1; font-size: 13px; min-height: 0; }
+.st .ok { color: var(--ok); } .st .bad { color: var(--bad); } .st .mut { color: var(--muted); }
+.acts { display: flex; gap: 4px; flex-wrap: wrap; }
+@media (max-width: 700px) { .tr { grid-template-columns: 28px 1fr; } .tr > .f { grid-column: 2; } .tr .more { grid-column: 1 / -1; grid-template-columns: 1fr; } .tr .st { grid-column: 1 / -1; } .tr .n { padding-top: 6px; } }
+.chk { display: inline-flex; gap: 6px; align-items: center; margin-right: 14px; color: var(--fg); font-size: 14px; }
+.chk input { width: auto; }
+.err-list { color: var(--bad); margin: 8px 0 0; padding-left: 18px; }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Alex Sanr - админ-панель</h1>
+  <span id="dirty" hidden><span class="dot"></span>есть несохранённые изменения</span>
+  <button id="btn-dl" type="button" disabled>Скачать копию JSON</button>
+  <button id="btn-save" type="button" class="primary" disabled>Сохранить в репозиторий</button>
+</header>
+
+<main>
+  <section class="card" id="conn">
+    <h2>Подключение к репозиторию</h2>
+    <div class="row">
+      <div><label for="repo">Репозиторий (владелец/имя)</label><input id="repo" type="text" value="alexsanrmusic/alexsanrmusic.github.io" autocomplete="off" spellcheck="false"></div>
+      <div><label for="branch">Ветка</label><input id="branch" type="text" value="main" autocomplete="off" spellcheck="false"></div>
+      <div><label for="token">Токен GitHub (хранится только в этом браузере)</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></div>
+    </div>
+    <p class="hint">Токен: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate. Repository access: только этот репозиторий. Permissions: <b>Contents - Read and write</b>. Токен работает как пароль: без него эта страница ничего не может изменить.</p>
+    <p style="margin:10px 0 0" class="top-actions"><button id="btn-load" type="button" class="primary">Загрузить альбомы</button><button id="btn-forget" type="button">Забыть токен</button></p>
+  </section>
+
+  <div class="layout" id="work" hidden>
+    <aside class="side card">
+      <h2>Альбомы <span id="acount" class="hint"></span></h2>
+      <input id="afilter" type="text" placeholder="Поиск по названию" autocomplete="off">
+      <ul class="alist" id="alist"></ul>
+      <button id="btn-new" type="button">+ Новый альбом</button>
+    </aside>
+
+    <section id="editor"></section>
+  </div>
+</main>
+
+<div id="msg" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var DRIVE_KEY = 'AIzaSyBitkFL-uqp7Hq7MM5WqLrd5PN0ptuTyJ0';   // тот же публичный ключ, что на albums.html
+  var LS = 'alexsanr-admin';
+  var LANGS = [['uk', 'Українська'], ['ru', 'Русский'], ['en', 'English']];
+
+  var S = { snapA: '', snapG: '', token: '', repo: '', branch: 'main', albumsRaw: null, genresRaw: null, albumsSha: '', genresSha: '', albums: [], sel: -1, dirty: false, snap: '', filter: '' };
+
+  function $(id) { return document.getElementById(id); }
+  function h(tag, attrs) {
+    var n = document.createElement(tag), i, k, c;
+    if (attrs) for (k in attrs) {
+      if (k === 'class') n.className = attrs[k];
+      else if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'value') n.value = attrs[k];
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] === true) n.setAttribute(k, '');
+      else if (attrs[k] !== false && attrs[k] != null) n.setAttribute(k, attrs[k]);
+    }
+    for (i = 2; i < arguments.length; i++) { c = arguments[i]; if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }
+    return n;
+  }
+  var msgT = 0;
+  function say(text, kind) {
+    var m = $('msg');
+    m.textContent = text; m.className = 'show' + (kind ? ' ' + kind : '');
+    clearTimeout(msgT);
+    if (kind !== 'err') msgT = setTimeout(function () { m.className = ''; }, 9000);
+  }
+  $('msg').addEventListener('click', function () { this.className = ''; });
+
+  /* ---------- сохранённые настройки ---------- */
+  try {
+    var saved = JSON.parse(localStorage.getItem(LS) || '{}');
+    if (saved.repo) $('repo').value = saved.repo;
+    if (saved.branch) $('branch').value = saved.branch;
+    if (saved.token) $('token').value = saved.token;
+  } catch (e) {}
+  function saveCfg() {
+    try { localStorage.setItem(LS, JSON.stringify({ repo: S.repo, branch: S.branch, token: S.token })); } catch (e) {}
+  }
+  $('btn-forget').addEventListener('click', function () {
+    try { localStorage.removeItem(LS); } catch (e) {}
+    $('token').value = '';
+    say('Токен удалён из этого браузера.', 'ok');
+  });
+
+  /* ---------- GitHub API ---------- */
+  function b64decode(b64) {
+    var bin = atob(b64.replace(/\s/g, '')), bytes = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function b64encode(str) {
+    var bytes = new TextEncoder().encode(str), bin = '', i, step = 0x8000;
+    for (i = 0; i < bytes.length; i += step) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+    return btoa(bin);
+  }
+  function gh(path, opts) {
+    opts = opts || {};
+    opts.headers = { 'Authorization': 'Bearer ' + S.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    return fetch('https://api.github.com/repos/' + S.repo + path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error((j && j.message) || ('HTTP ' + r.status)); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+  }
+  function getFile(name) {
+    return gh('/contents/' + name + '?ref=' + encodeURIComponent(S.branch)).then(function (j) {
+      if (!j.content) throw new Error('GitHub не вернул содержимое ' + name);
+      return { text: b64decode(j.content), sha: j.sha };
+    });
+  }
+  function putFile(name, text, sha, message) {
+    return gh('/contents/' + name, { method: 'PUT', body: JSON.stringify({ message: message, content: b64encode(text), sha: sha, branch: S.branch }) });
+  }
+  function explain(e) {
+    if (e.status === 401) return 'Токен не принят (401). Проверьте токен и срок его действия.';
+    if (e.status === 403) return 'Нет доступа (403). У токена должно быть право Contents: Read and write на этот репозиторий.';
+    if (e.status === 404) return 'Не найдено (404). Проверьте имя репозитория и ветку; для приватного репозитория токен должен иметь к нему доступ.';
+    if (e.status === 409 || e.status === 422) return 'Файл в репозитории изменился после загрузки (' + e.status + '). Нажмите «Загрузить альбомы» заново и повторите правки.';
+    return e.message || String(e);
+  }
+
+  /* ---------- модель ---------- */
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+
+  function parseAll(albumsText, genresText) {
+    var data = JSON.parse(albumsText), gen = JSON.parse(genresText);
+    S.albumsRaw = data; S.genresRaw = gen;
+    var gmap = (gen && gen.albums) || {};
+    S.albums = (data.albums || []).map(function (a) {
+      var o = clone(a), g = gmap[a.id] || {};
+      o._all = g.all || '';
+      o.tracks = (o.tracks || []).map(function (t) {
+        t._g = (g.tracks && g.tracks[t.title]) || '';
+        t.drive = t.drive || ''; t.drive2 = t.drive2 || ''; t.clip = t.clip || '';
+        return t;
+      });
+      return o;
+    });
+    S.sel = S.albums.length ? 0 : -1;
+  }
+
+  var ALBUM_ORDER = ['id', 'group', 'instrumental', 'title', 'lang', 'langs', 'year', 'cover', 'tracks'];
+  function buildAlbumsJson() {
+    var out = clone(S.albumsRaw);
+    out.albums = S.albums.map(function (a) {
+      var o = {}, k;
+      ALBUM_ORDER.forEach(function (key) {
+        if (key === 'tracks') { o.tracks = a.tracks.map(cleanTrack); return; }
+        if (key === 'instrumental') { if (a.instrumental) o.instrumental = true; return; }
+        if (key === 'group') { if (a.group && String(a.group).trim()) o.group = String(a.group).trim(); return; }
+        if (key === 'langs') { if (a.langs && a.langs.length > 1) o.langs = a.langs.slice(); return; }
+        if (key === 'year') { o.year = Number(a.year) || a.year; return; }
+        o[key] = (typeof a[key] === 'string') ? a[key].trim() : a[key];
+      });
+      for (k in a) if (k.charAt(0) !== '_' && !(k in o) && ALBUM_ORDER.indexOf(k) < 0) o[k] = a[k];
+      return o;
+    });
+    return JSON.stringify(out, null, 1) + '\n';
+  }
+  function cleanTrack(t) {
+    var o = { title: t.title.trim(), drive: t.drive.trim() }, k;
+    if (t.drive2.trim()) o.drive2 = t.drive2.trim();
+    if (t.clip.trim()) o.clip = t.clip.trim();
+    for (k in t) if (k.charAt(0) !== '_' && !(k in o) && ['title', 'drive', 'drive2', 'clip'].indexOf(k) < 0) o[k] = t[k];
+    return o;
+  }
+  function buildGenresJson() {
+    var out = clone(S.genresRaw), m = {};
+    S.albums.forEach(function (a) {
+      var all = (a._all || '').trim(), tr = {}, has = false;
+      a.tracks.forEach(function (t) { var g = (t._g || '').trim(); if (g) { tr[t.title.trim()] = g; has = true; } });
+      if (!all && !has) return;
+      m[a.id] = {};
+      if (all) m[a.id].all = all;
+      if (has) m[a.id].tracks = tr;
+    });
+    out.albums = m;
+    return JSON.stringify(out, null, 1);
+  }
+  function snapshot() { return buildAlbumsJson() + '\u0001' + buildGenresJson(); }
+  function touch() {
+    S.dirty = snapshot() !== S.snap;
+    $('dirty').hidden = !S.dirty;
+    $('btn-save').disabled = !S.dirty;
+  }
+
+  /* ---------- ссылки Drive ---------- */
+  function driveId(v) {
+    v = (v || '').trim();
+    var m = /\/d\/([\w-]{15,})/.exec(v) || /[?&]id=([\w-]{15,})/.exec(v);
+    if (m) return m[1];
+    return /^[\w-]{15,}$/.test(v) ? v : v;
+  }
+  function checkDrive(id) {
+    return fetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?fields=name,mimeType,size&supportsAllDrives=true&key=' + DRIVE_KEY).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.ok) return { ok: true, name: j.name, mime: j.mimeType, size: j.size };
+        var e = j && j.error, why = e && ((e.errors && e.errors[0] && e.errors[0].reason) || e.status || e.message);
+        return { ok: false, text: 'HTTP ' + r.status + (why ? ' · ' + why : '') };
+      });
+    }, function () { return { ok: false, text: 'нет связи с Google' }; });
+  }
+  function showCheck(box, res, label) {
+    box.textContent = '';
+    if (res.ok) {
+      var mb = res.size ? ' · ' + (res.size / 1048576).toFixed(1) + ' МБ' : '';
+      var audio = /^audio\//.test(res.mime || '');
+      box.appendChild(h('span', { class: audio ? 'ok' : 'bad', text: (audio ? '✓ ' : '⚠ не аудио: ') + label + ': ' + res.name + mb }));
+    } else box.appendChild(h('span', { class: 'bad', text: '✗ ' + label + ': ' + res.text }));
+  }
+
+  /* ---------- боковой список ---------- */
+  function renderList() {
+    var ul = $('alist'), q = S.filter.toLowerCase();
+    ul.textContent = '';
+    S.albums.forEach(function (a, i) {
+      if (q && (a.title + ' ' + a.id).toLowerCase().indexOf(q) < 0) return;
+      var b = h('button', { type: 'button', class: i === S.sel ? 'on' : '', onclick: function () { S.sel = i; renderList(); renderEditor(); } },
+        h('span', { text: a.title || '(без названия)' }), h('small', { text: a.tracks.length + ' · ' + (a.langs && a.langs.length > 1 ? a.langs.join('/') : a.lang) }));
+      ul.appendChild(h('li', null, b));
+    });
+    $('acount').textContent = '(' + S.albums.length + ')';
+  }
+  $('afilter').addEventListener('input', function () { S.filter = this.value; renderList(); });
+
+  /* ---------- редактор альбома ---------- */
+  function field(label, input) { return h('div', null, h('label', { text: label }), input); }
+  function bind(input, obj, key, after) {
+    input.addEventListener('input', function () { obj[key] = input.value; if (after) after(); touch(); });
+    return input;
+  }
+
+  function renderEditor() {
+    var box = $('editor');
+    box.textContent = '';
+    var a = S.albums[S.sel];
+    if (!a) { box.appendChild(h('div', { class: 'card', text: 'Выберите альбом слева или создайте новый.' })); return; }
+    var isNew = !!a._new;
+
+    var head = h('div', { class: 'card' });
+    head.appendChild(h('h2', { text: 'Альбом' }));
+    var idIn = bind(h('input', { type: 'text', value: a.id, readonly: !isNew, spellcheck: 'false' }), a, 'id', renderList);
+    var titleIn = bind(h('input', { type: 'text', value: a.title }), a, 'title', renderList);
+    var yearIn = bind(h('input', { type: 'number', value: a.year, min: '2000', max: '2100' }), a, 'year');
+    var coverIn = bind(h('input', { type: 'text', value: a.cover, spellcheck: 'false' }), a, 'cover');
+    var groupIn = bind(h('input', { type: 'text', value: a.group || '', spellcheck: 'false' }), a, 'group');
+    var langSel = h('select', { onchange: function () { a.lang = this.value; touch(); renderList(); } });
+    LANGS.forEach(function (l) { langSel.appendChild(h('option', { value: l[0], text: l[1], selected: a.lang === l[0] })); });
+    head.appendChild(h('div', { class: 'row' },
+      field('ID (латиницей, адрес страницы)' + (isNew ? '' : ' - менять нельзя'), idIn),
+      field('Название', titleIn), field('Год', yearIn),
+      field('Основной язык', langSel),
+      field('Обложка (путь в репозитории)', coverIn),
+      field('Группа переводов (необязательно)', groupIn)));
+
+    var langsRow = h('p', { style: 'margin:12px 0 0' }, h('span', { class: 'hint', text: 'Языки альбома на странице «Альбомы»: ' }));
+    LANGS.forEach(function (l) {
+      var cb = h('input', { type: 'checkbox', checked: (a.langs && a.langs.length ? a.langs : [a.lang]).indexOf(l[0]) >= 0 });
+      cb.addEventListener('change', function () {
+        var cur = a.langs && a.langs.length ? a.langs.slice() : [a.lang];
+        if (cb.checked && cur.indexOf(l[0]) < 0) cur.push(l[0]);
+        if (!cb.checked) cur = cur.filter(function (x) { return x !== l[0]; });
+        a.langs = cur.length > 1 ? cur : []; touch(); renderList();
+      });
+      langsRow.appendChild(h('label', { class: 'chk' }, cb, l[1]));
+    });
+    head.appendChild(langsRow);
+
+    var instr = h('input', { type: 'checkbox', checked: !!a.instrumental });
+    instr.addEventListener('change', function () { a.instrumental = instr.checked; touch(); });
+    head.appendChild(h('p', { style: 'margin:8px 0 0' }, h('label', { class: 'chk' }, instr, 'Инструментальный альбом (без текстов)')));
+
+    var allIn = bind(h('input', { type: 'text', value: a._all, placeholder: 'Pop Rap  /  Pop Rock, Folk  /  Instrumental', spellcheck: 'false' }), a, '_all');
+    head.appendChild(h('div', { style: 'margin-top:10px' }, field('Жанры альбома (теги, как в genres.json)', allIn)));
+
+    var ba = h('p', { class: 'top-actions', style: 'margin:12px 0 0' },
+      h('button', { type: 'button', class: 'small', text: '↑ Выше в списке', onclick: function () { moveAlbum(-1); } }),
+      h('button', { type: 'button', class: 'small', text: '↓ Ниже в списке', onclick: function () { moveAlbum(1); } }),
+      h('button', { type: 'button', class: 'small danger', text: 'Удалить альбом', onclick: delAlbum }));
+    head.appendChild(ba);
+    box.appendChild(head);
+
+    /* треки */
+    var tc = h('div', { class: 'card' });
+    tc.appendChild(h('h2', { text: 'Треки (' + a.tracks.length + ')' }));
+    tc.appendChild(h('p', { class: 'hint', style: 'margin:0 0 10px', text: 'Вставляйте ссылку на файл Google Drive целиком или только ID. «Резервный» - файл-копия на другом диске: плеер сам переключится на него, если основной не отдаётся.' }));
+    var list = h('div', { class: 'tracks' });
+    a.tracks.forEach(function (t, i) { list.appendChild(trackRow(a, t, i)); });
+    tc.appendChild(list);
+    tc.appendChild(h('p', { class: 'top-actions', style: 'margin:12px 0 0' },
+      h('button', { type: 'button', text: '+ Добавить трек', onclick: function () { a.tracks.push({ title: '', drive: '', drive2: '', clip: '', _g: '' }); touch(); renderEditor(); } }),
+      h('button', { type: 'button', text: 'Проверить все ссылки', onclick: function () { checkAll(list, a); } })));
+
+    var bulk = h('details', { style: 'margin-top:12px' }, h('summary', { text: 'Добавить список треков одним куском' }));
+    var ta = h('textarea', { rows: '6', placeholder: 'Название | ссылка на Drive | ссылка на резервный диск (необязательно)\nили: Название https://drive.google.com/file/d/ID/view', spellcheck: 'false' });
+    bulk.appendChild(h('div', { style: 'margin-top:8px' }, ta, h('p', { style: 'margin:8px 0 0' }, h('button', { type: 'button', text: 'Добавить в конец', onclick: function () { bulkAdd(a, ta.value); } }))));
+    tc.appendChild(bulk);
+    box.appendChild(tc);
+  }
+
+  function trackRow(a, t, i) {
+    var row = h('div', { class: 'tr' });
+    var st = h('div', { class: 'st' });
+    row.appendChild(h('div', { class: 'n', text: String(i + 1) }));
+    var title = bind(h('input', { type: 'text', value: t.title, spellcheck: 'false' }), t, 'title');
+    var d1 = h('input', { type: 'text', value: t.drive, spellcheck: 'false', placeholder: 'ссылка или ID' });
+    var d2 = h('input', { type: 'text', value: t.drive2, spellcheck: 'false', placeholder: 'ссылка или ID (необязательно)' });
+    d1.addEventListener('input', function () { t.drive = driveId(d1.value); touch(); });
+    d2.addEventListener('input', function () { t.drive2 = driveId(d2.value); touch(); });
+    [d1, d2].forEach(function (x, k) {
+      x.addEventListener('change', function () { x.value = driveId(x.value); (k ? t.drive2 = x.value : t.drive = x.value); touch(); });
+    });
+    row.appendChild(h('div', { class: 'f' }, h('label', { text: 'Название' }), title));
+    row.appendChild(h('div', { class: 'f' }, h('label', { text: 'Основной диск' }), d1));
+    row.appendChild(h('div', { class: 'f' }, h('label', { text: 'Резервный диск' }), d2));
+    var clip = bind(h('input', { type: 'text', value: t.clip, spellcheck: 'false', placeholder: 'https://youtu.be/...' }), t, 'clip');
+    var g = bind(h('input', { type: 'text', value: t._g, spellcheck: 'false', placeholder: 'если жанр трека отличается от альбома' }), t, '_g');
+    var acts = h('div', { class: 'acts' },
+      h('button', { type: 'button', class: 'small', title: 'Проверить ссылки', text: '✓', onclick: function () { checkRow(t, st); } }),
+      h('button', { type: 'button', class: 'small', title: 'Выше', text: '↑', onclick: function () { moveTrack(a, i, -1); } }),
+      h('button', { type: 'button', class: 'small', title: 'Ниже', text: '↓', onclick: function () { moveTrack(a, i, 1); } }),
+      h('button', { type: 'button', class: 'small danger', title: 'Удалить трек', text: '✕', onclick: function () { if (confirm('Удалить трек «' + (t.title || i + 1) + '»?')) { a.tracks.splice(i, 1); touch(); renderEditor(); } } }));
+    row.appendChild(h('div', { class: 'more' }, h('div', null, h('label', { text: 'Клип (необязательно)' }), clip), h('div', null, h('label', { text: 'Жанр трека (необязательно)' }), g), acts));
+    row.appendChild(st);
+    return row;
+  }
+
+  function checkRow(t, st) {
+    st.textContent = '';
+    var jobs = [];
+    if (t.drive) jobs.push(['основной', t.drive]);
+    if (t.drive2) jobs.push(['резервный', t.drive2]);
+    if (!jobs.length) { st.appendChild(h('span', { class: 'bad', text: 'нет ссылки на файл' })); return Promise.resolve(); }
+    var parts = jobs.map(function (j) {
+      var line = h('div', { class: 'mut', text: j[0] + ': проверяю...' });
+      st.appendChild(line);
+      return checkDrive(j[1]).then(function (res) { showCheck(line, res, j[0]); });
+    });
+    return Promise.all(parts);
+  }
+  function checkAll(list, a) {
+    var rows = list.children, i = 0;
+    (function next() {
+      if (i >= a.tracks.length) return say('Проверка закончена.', 'ok');
+      var k = i++;
+      checkRow(a.tracks[k], rows[k].querySelector('.st')).then(next);
+    })();
+  }
+
+  function moveTrack(a, i, d) {
+    var j = i + d;
+    if (j < 0 || j >= a.tracks.length) return;
+    var t = a.tracks.splice(i, 1)[0];
+    a.tracks.splice(j, 0, t);
+    touch(); renderEditor();
+  }
+  function moveAlbum(d) {
+    var j = S.sel + d;
+    if (j < 0 || j >= S.albums.length) return;
+    var a = S.albums.splice(S.sel, 1)[0];
+    S.albums.splice(j, 0, a); S.sel = j;
+    touch(); renderList(); renderEditor();
+  }
+  function delAlbum() {
+    var a = S.albums[S.sel];
+    if (!a || !confirm('Удалить альбом «' + a.title + '» из списка? Тексты и обложка в репозитории останутся.')) return;
+    S.albums.splice(S.sel, 1);
+    S.sel = Math.min(S.sel, S.albums.length - 1);
+    touch(); renderList(); renderEditor();
+  }
+  $('btn-new').addEventListener('click', function () {
+    S.albums.push({ id: '', title: '', lang: 'uk', year: new Date().getFullYear(), cover: 'images/', tracks: [], _all: '', _new: true });
+    S.sel = S.albums.length - 1;
+    touch(); renderList(); renderEditor();
+  });
+
+  function bulkAdd(a, text) {
+    var n = 0, bad = [];
+    text.split(/\r?\n/).forEach(function (line) {
+      line = line.trim();
+      if (!line) return;
+      var title = '', d1 = '', d2 = '', p = line.split(/\s*\|\s*|\t+/);
+      if (p.length >= 2) { title = p[0]; d1 = p[1]; d2 = p[2] || ''; }
+      else {
+        var m = /^(.*?)\s+(https?:\/\/\S+)(?:\s+(https?:\/\/\S+))?$/.exec(line);
+        if (m) { title = m[1]; d1 = m[2]; d2 = m[3] || ''; }
+      }
+      title = title.trim(); d1 = driveId(d1); d2 = driveId(d2);
+      if (!title || !d1) { bad.push(line); return; }
+      a.tracks.push({ title: title, drive: d1, drive2: d2, clip: '', _g: '' }); n++;
+    });
+    touch(); renderEditor();
+    say('Добавлено треков: ' + n + (bad.length ? '\nНе разобрал строки (формат: Название | ссылка):\n' + bad.join('\n') : ''), bad.length ? 'err' : 'ok');
+  }
+
+  /* ---------- проверка и сохранение ---------- */
+  function validate() {
+    var errs = [], ids = {};
+    S.albums.forEach(function (a, i) {
+      var nm = 'Альбом ' + (i + 1) + (a.title ? ' «' + a.title + '»' : '');
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(a.id || '')) errs.push(nm + ': ID должен быть латиницей, цифрами и дефисами (например my-album)');
+      if (ids[a.id]) errs.push(nm + ': ID «' + a.id + '» уже есть у другого альбома');
+      ids[a.id] = 1;
+      if (!(a.title || '').trim()) errs.push(nm + ': нет названия');
+      if (!(a.cover || '').trim() || a.cover.trim() === 'images/') errs.push(nm + ': не указана обложка');
+      var seen = {};
+      a.tracks.forEach(function (t, k) {
+        var tn = nm + ', трек ' + (k + 1);
+        if (!t.title.trim()) errs.push(tn + ': нет названия');
+        if (seen[t.title.trim()]) errs.push(tn + ': название «' + t.title.trim() + '» повторяется в этом альбоме');
+        seen[t.title.trim()] = 1;
+        if (!t.drive.trim() && !t.audio) errs.push(tn + ' «' + t.title + '»: нет ссылки на основной диск');
+        [['основной', t.drive], ['резервный', t.drive2]].forEach(function (x) {
+          if (x[1].trim() && !/^[\w-]{15,}$/.test(x[1].trim())) errs.push(tn + ': ' + x[0] + ' диск - не похоже на ID или ссылку Google Drive');
+        });
+        if (t.clip.trim() && !/^https?:\/\//.test(t.clip.trim())) errs.push(tn + ': клип должен быть ссылкой');
+      });
+    });
+    return errs;
+  }
+
+  $('btn-save').addEventListener('click', function () {
+    var errs = validate();
+    if (errs.length) { say('Исправьте перед сохранением:\n- ' + errs.join('\n- '), 'err'); return; }
+    var btn = this, aText = buildAlbumsJson(), gText = buildGenresJson();
+    var n = S.albums.reduce(function (s, a) { return s + a.tracks.length; }, 0);
+    if (!confirm('Сохранить в репозиторий? Альбомов: ' + S.albums.length + ', треков: ' + n + '. Сайт пересоберётся сам через 1-3 минуты.')) return;
+    btn.disabled = true; say('Сохраняю...');
+    var msg = 'Admin panel update albums';
+    var chain = Promise.resolve();
+    var aChanged = aText !== S.snapA, gChanged = gText !== S.snapG;
+    if (aChanged) chain = chain.then(function () { return putFile('albums.json', aText, S.albumsSha, msg); }).then(function (r) { S.albumsSha = r.content.sha; S.albumsRaw = JSON.parse(aText); });
+    if (gChanged) chain = chain.then(function () { return putFile('genres.json', gText, S.genresSha, msg); }).then(function (r) { S.genresSha = r.content.sha; S.genresRaw = JSON.parse(gText); });
+    chain.then(function () {
+      S.albums.forEach(function (a) { delete a._new; });
+      S.snapA = aText; S.snapG = gText; S.snap = snapshot(); touch(); renderList(); renderEditor();
+      say('Сохранено' + (aChanged || gChanged ? '. Сборка сайта запустится сама, обновление появится через 1-3 минуты.' : ' (изменений нет).'), 'ok');
+    }).catch(function (e) { btn.disabled = false; say('Не удалось сохранить: ' + explain(e), 'err'); });
+  });
+
+  $('btn-dl').addEventListener('click', function () {
+    [['albums.json', buildAlbumsJson()], ['genres.json', buildGenresJson()]].forEach(function (f, i) {
+      setTimeout(function () {
+        var a = h('a', { href: URL.createObjectURL(new Blob([f[1]], { type: 'application/json' })), download: f[0] });
+        document.body.appendChild(a); a.click(); a.remove();
+      }, i * 300);
+    });
+  });
+
+  /* ---------- загрузка ---------- */
+  $('btn-load').addEventListener('click', function () {
+    if (S.dirty && !confirm('Есть несохранённые изменения. Загрузить заново и потерять их?')) return;
+    S.repo = $('repo').value.trim(); S.branch = $('branch').value.trim() || 'main'; S.token = $('token').value.trim();
+    if (!/^[\w.-]+\/[\w.-]+$/.test(S.repo)) return say('Репозиторий пишется как владелец/имя, например alexsanrmusic/alexsanrmusic.github.io', 'err');
+    if (!S.token) return say('Вставьте токен GitHub.', 'err');
+    say('Загружаю...');
+    Promise.all([getFile('albums.json'), getFile('genres.json')]).then(function (r) {
+      S.albumsSha = r[0].sha; S.genresSha = r[1].sha;
+      parseAll(r[0].text, r[1].text);
+      S.snapA = buildAlbumsJson(); S.snapG = buildGenresJson(); S.snap = S.snapA + '\u0001' + S.snapG; S.dirty = false;
+      saveCfg();
+      $('work').hidden = false; $('btn-dl').disabled = false;
+      touch(); renderList(); renderEditor();
+      say('Загружено: альбомов ' + S.albums.length + '.', 'ok');
+    }).catch(function (e) { say('Не удалось загрузить: ' + explain(e), 'err'); });
+  });
+
+  window.addEventListener('beforeunload', function (e) { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>
