@@ -37,8 +37,6 @@
    "all": "Pop, Pop-rock, Indie",
    "tracks": {
     "Маленький човник": "Pop, Pop-rock, Indie",
-    "Щедрий вечір": "Folk, Pop, Ballad",
-    "Romantic 404": "Pop, Chanson, Folk",
     "День дякую": "Pop, Pop-rock, Indie",
     "Львівський трамвай": "Pop, Indie, Folk",
     "Моя люба": "Pop, Indie, Folk",
@@ -46,7 +44,9 @@
     "З новим роком!": "Pop-Rock",
     "Новорічна": "Pop-Rock",
     "Добрий вечір тобі...": "Folk, Pop-Rap",
-    "Новий гімн України": "Synth-Pop"
+    "Новий гімн України": "Synth-Pop",
+    "Щедрий вечір": "Folk, Pop, Ballad",
+    "Romantic 404": "Pop, Chanson, Folk"
    }
   },
   "petlia-i-svet": {
@@ -55,11 +55,11 @@
   "tihi-momenty": {
    "all": "Pop Rock, Lyrical Rock",
    "tracks": {
-    "Всі дівчата гарні...": "Pop Rock, Indie Pop, Pop",
-    "Залежність": "Pop Rock, Pop, Indie Pop",
+    "Світло на кухні": "Pop Rock, Indie Pop, Blues",
     "Кава о п'ятій": "Pop Rock, Pop, Indie Pop",
     "Місто крізь віки": "Epic Rock, Atmospheric Rock, Symphonic Rock, Cinematic",
-    "Світло на кухні": "Pop Rock, Indie Pop, Blues"
+    "Залежність": "Pop Rock, Pop, Indie Pop",
+    "Всі дівчата гарні...": "Pop Rock, Indie Pop, Pop"
    }
   },
   "between-entry-points": {
@@ -68,13 +68,13 @@
   "prosto-zhyvy": {
    "all": "Pop Rock, Indie Pop, Pop",
    "tracks": {
-    "Байдуже": "Pop Rock, Indie Pop, Alternative Pop",
-    "Давай втечемо": "Pop Rock, Indie Pop, Alternative Rock",
-    "До ранку": "Pop Rock, Synth-Pop, Indie Pop",
-    "Залишся": "Pop Rock, Indie Pop, Alternative Rock",
-    "Напиши мені": "Pop Rock, Synth-Pop, Indie Pop",
     "П'ятниця": "Pop Rock, Indie Pop, Upbeat Rock",
-    "Ще буде, все буде.": "Pop Rock, Indie Pop, Upbeat Rock"
+    "Давай втечемо": "Pop Rock, Indie Pop, Alternative Rock",
+    "Байдуже": "Pop Rock, Indie Pop, Alternative Pop",
+    "Ще буде, все буде.": "Pop Rock, Indie Pop, Upbeat Rock",
+    "До ранку": "Pop Rock, Synth-Pop, Indie Pop",
+    "Напиши мені": "Pop Rock, Synth-Pop, Indie Pop",
+    "Залишся": "Pop Rock, Indie Pop, Alternative Rock"
    }
   },
   "zeroing-return-to-self": {
@@ -93,13 +93,13 @@
    "all": "Alternative Rap, Hip-Hop",
    "tracks": {
     "Вхід у вихід": "Alternative Rap, Hip-Hop",
-    "Дух біржі": "Alternative Rap, Hip-Hop, Electronic Rap",
     "Крізь іскри": "Alternative Rap, Hip-Hop, Electronic Rap",
+    "Дух біржі": "Alternative Rap, Hip-Hop, Electronic Rap",
     "Дім поза часом": "Pop Rap"
    }
   },
   "petlia-i-svitlo": {
-   "all": "Alternative Hip-Hop, Rap",
+   "all": "Alternative Hip-Hop, Rap, Pop-Rock",
    "tracks": {
     "Калібрування страхів": "Pop Rock, Indie"
    }
@@ -118,20 +118,17 @@
    "all": "Alternative Rap, Upbeat Electronic, Hip-Hop",
    "tracks": {
     "В этот день": "Melodic Pop-Rock, Indie-Pop",
-    "Держу твою ладонь": "Melodic Pop-Rock, Indie-Pop",
-    "Маленький кораблик": "Melodic Pop-Rock, Indie-Pop",
-    "Дети Земли": "Cinematic Techno, Rap-Techno",
-    "Жизнь под фартуком": "Chanson",
     "Единое": "Cinematic",
-    "Продавец воздуха": "Cinematic",
-    "Ты больше чем...": "Cinematic",
+    "Держу твою ладонь": "Melodic Pop-Rock, Indie-Pop",
     "Шваб - Ковид 2019": "Alternative Rock, Indie Rock",
     "Кругозор": "Alternative Rap, Hip-Hop",
-    "Чаты": "Alternative Rap, Upbeat, Hip-Hop"
+    "Жизнь под фартуком": "Chanson",
+    "Дети Земли": "Cinematic Techno, Rap-Techno",
+    "Чаты": "Alternative Rap, Upbeat, Hip-Hop",
+    "Ты больше чем...": "Cinematic",
+    "Продавец воздуха": "Cinematic",
+    "Маленький кораблик": "Melodic Pop-Rock, Indie-Pop"
    }
-  },
-  "impulse": {
-   "all": "Instrumental"
   },
   "matrix-for-trader": {
    "all": "Alternative Rap, Hip-Hop"
@@ -140,6 +137,9 @@
    "all": "Alternative Rap, Experimental Rap, Upbeat"
   },
   "good-morning": {
+   "all": "Instrumental"
+  },
+  "impulse": {
    "all": "Instrumental"
   },
   "duality": {
