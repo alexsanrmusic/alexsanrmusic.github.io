@@ -1,224 +1,224 @@
 1
-00:00:12,321 --> 00:00:15,401
+00:00:04,620 --> 00:00:09,520
 Through the sparks of matches, smoke, and ruins,
 
 2
-00:00:15,761 --> 00:00:22,302
+00:00:10,861 --> 00:00:19,641
 Everything was rough, but we kept getting up.
 
 3
-00:00:24,682 --> 00:00:27,422
+00:00:20,001 --> 00:00:22,441
 Childhood smelled of glue, fire, and paper,
 
 4
-00:00:27,642 --> 00:00:30,222
+00:00:23,041 --> 00:00:25,641
 Matches, slingshots, alleys, daring games.
 
 5
-00:00:30,842 --> 00:00:33,422
+00:00:26,401 --> 00:00:29,061
 Climbing gardens where walnuts and plums grew,
 
 6
-00:00:33,722 --> 00:00:36,383
+00:00:29,481 --> 00:00:32,062
 The world was simple - no guilt, no schemes.
 
 7
-00:00:36,743 --> 00:00:39,143
+00:00:32,682 --> 00:00:35,442
 A friend beside me - like a bolt in the engine,
 
 8
-00:00:39,443 --> 00:00:42,043
+00:00:35,702 --> 00:00:38,442
 Life pulled apart, but kept us in the pattern.
 
 9
-00:00:42,623 --> 00:00:45,163
+00:00:38,542 --> 00:00:41,882
 I swam, I healed, became a brother’s keeper,
 
 10
-00:00:45,563 --> 00:00:47,963
+00:00:42,262 --> 00:00:44,802
 The world crumbled, but I stood within it.
 
 11
-00:00:48,303 --> 00:00:50,964
+00:00:45,222 --> 00:00:48,102
 Books, yards, camps, fields,
 
 12
-00:00:51,244 --> 00:00:54,144
+00:00:48,342 --> 00:00:51,603
 Childhood burned bright like a vivid candle.
 
 13
-00:00:54,584 --> 00:01:00,024
+00:00:51,983 --> 00:00:56,763
 Through pain and fear - I walked, never giving in,
 
 14
-00:01:00,524 --> 00:01:06,405
+00:00:57,183 --> 00:01:03,023
 Through darkness and shadow - I found myself within.
 
 15
-00:01:06,445 --> 00:01:11,325
+00:01:03,123 --> 00:01:09,383
 Don’t seek excuses, build your own way,
 
 16
-00:01:11,785 --> 00:01:30,166
+00:01:09,803 --> 00:01:25,284
 From rubble - a building, from ashes - the core.
 
 17
-00:01:30,186 --> 00:01:32,427
+00:01:28,064 --> 00:01:32,365
 The USSR cracked like an old gramophone,
 
 18
-00:01:32,667 --> 00:01:35,387
+00:01:32,625 --> 00:01:35,645
 Chernobyl, coupons, street law unknown.
 
 19
-00:01:35,767 --> 00:01:38,487
+00:01:35,725 --> 00:01:39,025
 Underworld romance, the street was the school,
 
 20
-00:01:38,507 --> 00:01:41,107
+00:01:39,065 --> 00:01:42,305
 Your word was power, your fist a tool.
 
 21
-00:01:41,367 --> 00:01:44,287
+00:01:42,385 --> 00:01:45,185
 Shoemaker at seventeen, glue and rubber,
 
 22
-00:01:44,487 --> 00:01:47,088
+00:01:45,505 --> 00:01:48,525
 Every order - a chance, every winter - a mine.
 
 23
-00:01:47,528 --> 00:01:50,228
+00:01:48,585 --> 00:01:50,565
 Switched firms, built houses,
 
 24
-00:01:50,488 --> 00:01:53,248
+00:01:50,625 --> 00:01:53,946
 Calluses on hands, yet life kept moving.
 
 25
-00:01:53,388 --> 00:01:56,128
+00:01:54,126 --> 00:01:58,386
 Offices, loans, debts, gambling machines,
 
 26
-00:01:56,468 --> 00:01:59,129
+00:01:58,406 --> 00:02:01,566
 Jackpot - a moment, then empty routines.
 
 27
-00:01:59,729 --> 00:02:02,029
+00:02:01,606 --> 00:02:04,046
 Talent faded like spring rain,
 
 28
-00:02:02,189 --> 00:02:05,329
+00:02:04,626 --> 00:02:08,546
 But I remained - not in dirt, but in the flame.
 
 29
-00:02:05,729 --> 00:02:11,589
+00:02:08,806 --> 00:02:13,647
 Through pain and fear - I walked, never giving in,
 
 30
-00:02:11,649 --> 00:02:17,510
+00:02:13,847 --> 00:02:19,967
 Through darkness and shadow - I found myself within.
 
 31
-00:02:17,550 --> 00:02:22,470
+00:02:19,987 --> 00:02:26,427
 Don’t seek excuses, build your own way,
 
 32
-00:02:22,890 --> 00:02:38,891
+00:02:26,627 --> 00:02:31,207
 From rubble - a building, from ashes - the core.
 
 33
-00:02:52,792 --> 00:02:55,253
+00:02:34,068 --> 00:02:36,468
 Illness, loss - mom, dad,
 
 34
-00:02:55,533 --> 00:02:58,353
+00:02:36,828 --> 00:02:39,928
 Life bent me like a pencil with no heart.
 
 35
-00:02:58,633 --> 00:03:01,373
+00:02:39,988 --> 00:02:42,948
 Five years in fog - antidepressants,
 
 36
-00:03:01,633 --> 00:03:04,393
+00:02:43,208 --> 00:02:46,208
 Panic screams, restless nights, constant variants.
 
 37
-00:03:04,453 --> 00:03:07,453
+00:02:46,248 --> 00:02:49,468
 But I climbed out, survived, broke the cycle,
 
 38
-00:03:07,933 --> 00:03:10,294
+00:02:49,828 --> 00:02:52,328
 Pain became a friend, not an enemy.
 
 39
-00:03:10,894 --> 00:03:13,174
+00:02:52,348 --> 00:02:55,269
 Stomach, anxiety, sleepless nights,
 
 40
-00:03:13,494 --> 00:03:16,194
+00:02:55,449 --> 00:02:58,669
 Through pain and darkness - I looked them in the eyes.
 
 41
-00:03:16,274 --> 00:03:19,074
+00:02:58,689 --> 00:03:01,989
 Exchange, charts, life by candles,
 
 42
-00:03:19,254 --> 00:03:22,034
+00:03:02,029 --> 00:03:05,189
 Mistakes hit like beats across my shoulders.
 
 43
-00:03:22,374 --> 00:03:25,095
+00:03:05,229 --> 00:03:08,349
 Wife - my anchor, never left the storm,
 
 44
-00:03:25,355 --> 00:03:28,055
+00:03:08,409 --> 00:03:11,169
 Kids - my purpose, my new home.
 
 45
-00:03:28,095 --> 00:03:33,515
+00:03:12,809 --> 00:03:17,210
 Through pain and fear - I walked, never giving in,
 
 46
-00:03:33,575 --> 00:03:39,756
+00:03:19,210 --> 00:03:23,750
 Through darkness and shadow - I found myself within.
 
 47
-00:03:39,816 --> 00:03:45,436
+00:03:24,430 --> 00:03:30,290
 Don’t seek excuses, build your own way,
 
 48
-00:03:45,856 --> 00:03:51,377
+00:03:30,590 --> 00:03:35,171
 From rubble - a building, from ashes - the core.
 
 49
-00:03:51,537 --> 00:03:53,597
+00:03:36,711 --> 00:03:39,631
 And if tomorrow strikes again,
 
 50
-00:03:54,277 --> 00:03:57,477
+00:03:39,711 --> 00:03:43,171
 Know - nothing was wasted, all was meant.
 
 51
-00:03:57,737 --> 00:04:00,597
+00:03:43,191 --> 00:03:47,391
 Through sparks - the path, through pain - the calm,
 
 52
-00:04:01,237 --> 00:04:03,497
+00:03:47,531 --> 00:03:50,871
 You’re alive, brother, and that’s the fight.
 
 53
-00:04:04,257 --> 00:04:06,458
+00:03:50,911 --> 00:03:52,751
 Not for medals, not for likes,
 
 54
-00:04:06,918 --> 00:04:09,978
+00:03:52,831 --> 00:03:55,411
 But to stay true inside, to keep the fire alive.
 
 55
-00:04:09,998 --> 00:04:12,298
+00:03:55,572 --> 00:03:59,372
 You passed through storm, war, and smoke -
 
 56
-00:04:13,878 --> 00:04:17,638
+00:03:59,912 --> 00:04:07,012
 And became not just strong… but alive.
 
