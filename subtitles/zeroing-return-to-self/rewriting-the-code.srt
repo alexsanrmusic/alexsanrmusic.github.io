@@ -1,208 +1,208 @@
 1
-00:00:03,240 --> 00:00:03,880
+00:00:03,240 --> 00:00:03,840
 Old code…
 
 2
-00:00:06,141 --> 00:00:08,741
+00:00:06,160 --> 00:00:08,761
 Repeating pain…
 
 3
-00:00:09,281 --> 00:00:10,521
+00:00:09,301 --> 00:00:10,521
 But you are not a bug…
 
 4
-00:00:11,901 --> 00:00:12,641
+00:00:11,881 --> 00:00:12,641
 You are a choice…
 
 5
-00:00:14,581 --> 00:00:17,222
+00:00:14,601 --> 00:00:17,221
 The wind erases lines like worn-out disks,
 
 6
-00:00:18,042 --> 00:00:20,282
+00:00:18,041 --> 00:00:20,321
 Life’s a system where the risk got missed.
 
 7
-00:00:21,262 --> 00:00:23,582
+00:00:21,261 --> 00:00:23,581
 Memory whispers: you’re still alive,
 
 8
-00:00:24,362 --> 00:00:27,022
+00:00:24,361 --> 00:00:27,022
 I log back in - no extra signs.
 
 9
-00:00:27,602 --> 00:00:30,243
+00:00:27,602 --> 00:00:30,202
 Deleting fears, erasing noise,
 
 10
-00:00:31,003 --> 00:00:33,463
+00:00:31,002 --> 00:00:33,442
 Re-uploading my former voice.
 
 11
-00:00:34,043 --> 00:00:36,743
+00:00:34,042 --> 00:00:36,722
 All bugs archived like dust on glass,
 
 12
-00:00:37,303 --> 00:00:39,924
+00:00:37,282 --> 00:00:39,922
 I fix myself inside the looped past.
 
 13
-00:00:40,344 --> 00:00:43,164
+00:00:40,342 --> 00:00:43,143
 New format - no guilt, no blame,
 
 14
-00:00:43,344 --> 00:00:46,404
+00:00:43,343 --> 00:00:46,723
 The code breathes free, no old wall remains.
 
 15
-00:00:46,824 --> 00:00:49,664
+00:00:46,843 --> 00:00:49,643
 Every impulse that shocked my frame,
 
 16
-00:00:49,744 --> 00:00:52,845
+00:00:49,743 --> 00:00:51,943
 I swapped for calm and a clearer name.
 
 17
-00:00:52,865 --> 00:00:55,805
+00:00:52,023 --> 00:00:55,783
 Pain dissolves like an outdated file,
 
 18
-00:00:56,065 --> 00:00:58,925
+00:00:56,063 --> 00:00:58,923
 Life scrolls forward - a different style.
 
 19
-00:00:59,405 --> 00:01:02,365
+00:00:59,404 --> 00:01:02,364
 Errors fade into smoke, not weight,
 
 20
-00:01:02,445 --> 00:01:06,386
+00:01:02,444 --> 00:01:06,364
 I breathe my own air - not someone’s fate.
 
 21
-00:01:06,506 --> 00:01:08,946
+00:01:06,484 --> 00:01:08,964
 Rewriting the code - a brand-new plan,
 
 22
-00:01:08,966 --> 00:01:11,406
+00:01:08,984 --> 00:01:11,824
 I wiped the lies where deception ran.
 
 23
-00:01:11,486 --> 00:01:16,007
+00:01:11,884 --> 00:01:16,005
 Cleaner than yesterday, lighter inside,
 
 24
-00:01:16,187 --> 00:01:19,247
+00:01:16,165 --> 00:01:19,225
 A spark in the system - my chosen side.
 
 25
-00:01:19,447 --> 00:01:22,487
+00:01:19,425 --> 00:01:22,405
 Upgraded the code - no trace remains,
 
 26
-00:01:22,827 --> 00:01:25,307
+00:01:22,825 --> 00:01:25,985
 Burned the memory tied to pain.
 
 27
-00:01:25,628 --> 00:01:29,468
+00:01:26,145 --> 00:01:29,325
 I’m not an old bug trapped in schemes,
 
 28
-00:01:29,488 --> 00:01:33,448
+00:01:29,365 --> 00:01:33,326
 I live unafraid of breaking scenes.
 
 29
-00:01:33,948 --> 00:01:36,568
+00:01:33,946 --> 00:01:36,586
 All labels from my soul - delete,
 
 30
-00:01:37,289 --> 00:01:39,829
+00:01:37,286 --> 00:01:39,846
 The world updated - no more heat.
 
 31
-00:01:40,489 --> 00:01:43,069
+00:01:40,506 --> 00:01:43,066
 The mind stops fighting, turns to light,
 
 32
-00:01:43,309 --> 00:01:46,369
+00:01:43,306 --> 00:01:46,346
 This update runs clean - no errors in sight.
 
 33
-00:01:47,089 --> 00:01:49,630
+00:01:47,086 --> 00:01:49,626
 I’m not in bits - I’m in the calm,
 
 34
-00:01:49,990 --> 00:01:52,850
+00:01:49,987 --> 00:01:52,847
 Hearing life through a different tone.
 
 35
-00:01:52,870 --> 00:01:56,490
+00:01:52,867 --> 00:01:56,487
 Let the bugs scream - I stay aligned,
 
 36
-00:01:56,550 --> 00:01:59,430
+00:01:56,547 --> 00:01:59,427
 Not a copy-paste - original mind.
 
 37
-00:01:59,450 --> 00:02:02,271
+00:01:59,547 --> 00:02:02,227
 Inside the BIOS - no masks, no show,
 
 38
-00:02:03,011 --> 00:02:05,451
+00:02:03,007 --> 00:02:05,427
 Light doesn’t leak from hollow walls.
 
 39
-00:02:06,151 --> 00:02:08,671
+00:02:06,147 --> 00:02:08,668
 I am the code, the key, the route,
 
 40
-00:02:09,431 --> 00:02:12,192
+00:02:09,448 --> 00:02:12,208
 Found the exit - the clouds dissolve.
 
 41
-00:02:12,332 --> 00:02:27,373
+00:02:12,728 --> 00:02:27,229
 Released the code - I’m upgraded now,
 
 42
-00:02:27,753 --> 00:02:30,673
+00:02:27,749 --> 00:02:30,669
 Everything broken rewritten somehow.
 
 43
-00:02:30,993 --> 00:02:34,114
+00:02:30,749 --> 00:02:33,869
 Every heartbeat syncing in time,
 
 44
-00:02:34,214 --> 00:02:37,114
+00:02:34,229 --> 00:02:36,989
 Life’s not an error - it’s redesigned.
 
 45
-00:02:37,214 --> 00:02:40,354
+00:02:37,009 --> 00:02:40,350
 The world sounds clean like a perfect beat,
 
 46
-00:02:40,474 --> 00:02:43,474
+00:02:40,470 --> 00:02:43,470
 My heart’s the script, my latest release.
 
 47
-00:02:43,494 --> 00:02:46,735
+00:02:43,550 --> 00:02:46,370
 Rewritten, released from the old undo,
 
 48
-00:02:46,755 --> 00:02:50,295
+00:02:46,570 --> 00:02:51,130
 I live without fear, without why, just true.
 
 49
-00:02:53,055 --> 00:02:54,415
+00:02:53,030 --> 00:02:54,410
 I choose another scenario.
 
 50
-00:02:56,115 --> 00:02:56,876
+00:02:56,110 --> 00:02:57,110
 This will not repeat.
 
 51
-00:02:59,176 --> 00:03:00,076
+00:02:59,171 --> 00:03:00,071
 The light erases.
 
 52
-00:03:00,096 --> 00:03:02,076
+00:03:00,091 --> 00:03:02,051
 I am free.
 
