@@ -1121,6 +1121,23 @@
      "drive": "1PJ832XuQuqdOqEC0PVMgHqBcWHDDo9CF"
     }
    ]
+  },
+  {
+   "id": "tam-de-movchat-fasadi",
+   "title": "Там, де мовчать фасади",
+   "lang": "uk",
+   "year": 2026,
+   "cover": "images/tam-de-movchat-fasady.jpg",
+   "tracks": [
+    {
+     "title": "Вуличні ліхтарі",
+     "drive": "1t_71AutBoJgX1-yj_L5R-7DJL78qOgAE"
+    },
+    {
+     "title": "Нічний експрес",
+     "drive": "16k4y5X1RXgYksWjqyG-tbChkptrI55TT"
+    }
+   ]
   }
  ],
  "_hidden": []
